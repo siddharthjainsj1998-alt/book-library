@@ -167,11 +167,11 @@ export default function HeroSection({
   const byId = (id, fallbackIdx) =>
     readBooks.find((b) => b.id === id) || readBooks[fallbackIdx % Math.max(1, readBooks.length)];
 
-  const centerHeroBook = byId('harry-potter-ps', 0);
+  const centerHeroBook = byId('morisaki-bookshop', 0);
   const leftFar = byId('witcher-last-wish', 1);
   const leftBack = byId('dorian-gray', 2);
   const leftMid = byId('fahrenheit-451', 3);
-  const leftFront = byId('looking-for-alaska', 4);
+  const leftFront = byId('november-9', 4);
   const leftLow = byId('piranesi', 5);
 
   const rightBack = byId('1984', 6);
@@ -181,19 +181,19 @@ export default function HeroSection({
   const rightLow = byId('where-crawdads-sing', 10);
   const rightCorner = byId('fairy-tale-king', 11);
 
-  // ============== 3-STAGE CINEMATIC SCROLL CHOREOGRAPHY ==============
+  // ============== 3-STAGE CINEMATIC SCROLL CHOREOGRAPHY (Desktop + Mobile!) ==============
   // Stage 1 (0.00 -> 0.28): Header & outer books glide apart as we approach the center book
-  const headerY = useTransform(scrollYProgress, [0, 0.16], [0, -70]);
+  const headerY = useTransform(scrollYProgress, [0, 0.16], [0, -64]);
   const headerOpacity = useTransform(scrollYProgress, [0, 0.13], [1, 0]);
-  const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
 
-  const outerLeftX = useTransform(scrollYProgress, [0, 0.34], [0, -420]);
-  const outerLeftMidX = useTransform(scrollYProgress, [0, 0.32], [0, -260]);
-  const outerRightX = useTransform(scrollYProgress, [0, 0.34], [0, 420]);
-  const outerRightMidX = useTransform(scrollYProgress, [0, 0.32], [0, 260]);
-  const outerScale = useTransform(scrollYProgress, [0, 0.32], [1, 1.5]);
-  const outerOpacity = useTransform(scrollYProgress, [0.06, 0.30], [1, 0]);
-  const dioramaStageY = useTransform(scrollYProgress, [0, 0.28], [0, 36]);
+  const outerLeftX = useTransform(scrollYProgress, [0, 0.34], ['0vw', '-48vw']);
+  const outerLeftMidX = useTransform(scrollYProgress, [0, 0.32], ['0vw', '-32vw']);
+  const outerRightX = useTransform(scrollYProgress, [0, 0.34], ['0vw', '48vw']);
+  const outerRightMidX = useTransform(scrollYProgress, [0, 0.32], ['0vw', '32vw']);
+  const outerScale = useTransform(scrollYProgress, [0, 0.32], [1, 1.45]);
+  const outerOpacity = useTransform(scrollYProgress, [0.06, 0.29], [1, 0]);
+  const dioramaStageY = useTransform(scrollYProgress, [0, 0.28], [0, 32]);
 
   // Stage 2 (0.20 -> 0.68): Center book rises forward & PHYSICALLY OPENS from the center spine!
   const heroStageOpacity = useTransform(scrollYProgress, [0.16, 0.26, 0.72, 0.84], [0, 1, 1, 0]);
@@ -208,7 +208,7 @@ export default function HeroSection({
   const spreadTextOpacity = useTransform(scrollYProgress, [0.44, 0.56, 0.72], [0, 1, 0.2]);
 
   // Original center book fades seamlessly as the animated 3D opening book takes over
-  const staticCenterOpacity = useTransform(scrollYProgress, [0.14, 0.23], [1, 0]);
+  const staticCenterOpacity = useTransform(scrollYProgress, [0.10, 0.19], [1, 0]);
   const staticCenterScale = useTransform(scrollYProgress, [0, 0.24], [1, 1.48]);
 
   // Stage 3 (0.64 -> 1.00): Dive inside the open book -> reveals Your Personal Bookshelf!

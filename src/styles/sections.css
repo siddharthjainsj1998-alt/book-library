@@ -1,11 +1,18 @@
-/* ===================== FLOATING PLUM NAVBAR (Matches attached reference) ===================== */
+/* ===================== FLOATING PLUM NAVBAR (Fixed for silky mobile sticky scroll) ===================== */
 .navbar-wrap {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
-  padding: 14px 0 8px;
-  background: linear-gradient(180deg, rgba(247, 243, 238, 0.96) 72%, rgba(247, 243, 238, 0));
+  left: 0;
+  right: 0;
+  z-index: 120;
+  padding: 12px 0 8px;
+  background: linear-gradient(180deg, rgba(247, 243, 238, 0.94) 68%, rgba(247, 243, 238, 0));
   transition: padding 0.25s ease;
+  pointer-events: none;
+}
+
+.navbar-wrap .navbar {
+  pointer-events: auto;
 }
 
 .navbar-wrap.scrolled {
@@ -192,11 +199,17 @@
 
 /* ===================== SCROLL-INTO-BOOK PORTAL HERO ===================== */
 .hero-portal-scroll--tall {
-  height: 290vh;
+  height: 270vh;
 }
 
 .hero-diorama-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
   background: linear-gradient(180deg, #EEEAF0 0%, #F5F2F6 46%, #F7F3EE 100%);
+  touch-action: pan-y;
 }
 
 /* Sunlit alabaster stepped studio backdrop */
@@ -235,7 +248,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px 22px;
+  padding: 96px 24px 22px;
   text-align: center;
 }
 
@@ -597,10 +610,22 @@
 
 @media (max-width: 860px) {
   .hero-portal-scroll--tall {
-    height: auto;
+    height: 250vh;
+  }
+  .hero-diorama-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    height: 100dvh;
+    min-height: 520px;
+    padding: 0;
+  }
+  .hero-diorama-front {
+    padding: 104px 16px 22px;
   }
   .diorama-cluster {
-    height: 260px;
+    height: 270px;
+    margin-bottom: 10px;
   }
   .diorama-slot--left-back,
   .diorama-slot--left-low,
@@ -608,17 +633,100 @@
   .diorama-slot--right-low {
     display: none;
   }
-  .diorama-slot--left-mid { left: 4%; bottom: 42px; }
-  .diorama-slot--left-front { left: 19%; bottom: 26px; }
-  .diorama-slot--right-mid { right: 19%; bottom: 26px; }
-  .diorama-slot--right-front { right: 4%; bottom: 42px; }
-  .chunky-book--hero { width: 124px; height: 170px; }
-  .diorama-slot--center { margin-left: -62px; bottom: 22px; }
-  .chunky-book--lg { width: 96px; height: 132px; }
-  .chunky-book--md { width: 84px; height: 116px; }
+  .diorama-slot--left-mid   { left: 1%;  bottom: 48px; }
+  .diorama-slot--left-front { left: 17%; bottom: 26px; }
+  .diorama-slot--right-mid  { right: 17%; bottom: 26px; }
+  .diorama-slot--right-front { right: 1%; bottom: 48px; }
+  .chunky-book--hero { width: 128px; height: 178px; }
+  .diorama-slot--center { margin-left: -64px; bottom: 22px; }
+  .chunky-book--lg { width: 92px; height: 128px; }
+  .chunky-book--md { width: 82px; height: 114px; }
+
+  /* KEEP Stage 2 Opening Book active & crisp on mobile! */
   .scroll-open-book-stage {
+    display: flex;
+    perspective: 1400px;
+  }
+  .scroll-book-3d {
+    width: min(82vw, 390px);
+    height: min(40vh, 270px);
+    padding: 7px;
+  }
+  .scroll-book-base-left,
+  .scroll-book-base-right {
+    top: 7px;
+    bottom: 7px;
+    width: calc(50% - 7px);
+    padding: 14px 12px;
+  }
+  .scroll-book-base-left { left: 7px; }
+  .scroll-book-base-right { right: 7px; }
+  .scroll-book-leaf {
+    top: 8px;
+    bottom: 8px;
+    width: calc(50% - 8px);
+  }
+  .scroll-mini-cover {
+    width: 72px;
+    height: 106px;
+  }
+  .scroll-copy-title {
+    font-size: 0.96rem;
+  }
+  .scroll-copy-quote {
+    font-size: 0.72rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* KEEP Stage 3 Revealed Bookshelf active on mobile as a clean 3x2 grid! */
+  .hero-inner-shelf-reveal {
+    display: flex;
+    padding: 104px 12px 24px;
+  }
+  .hero-revealed-title {
+    font-size: 1.55rem;
+  }
+  .hero-revealed-sub {
+    font-size: 0.8rem;
+    margin: 4px 0 16px;
+  }
+  .hero-revealed-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 10px;
+    max-width: 340px;
+    padding: 0 6px;
+  }
+  .hero-wooden-ledge {
     display: none;
   }
+}
+
+@media (max-width: 600px) {
+  .hero-diorama-front {
+    padding-top: 132px;
+  }
+  .hero-inner-shelf-reveal {
+    padding-top: 126px;
+  }
+  .hero-title--diorama {
+    font-size: 2.35rem;
+  }
+  .hero-diorama-tagline {
+    font-size: 0.8rem;
+  }
+  .hero-floating-hint {
+    font-size: 0.74rem;
+    padding: 6px 13px;
+  }
+  .diorama-slot--left-mid,
+  .diorama-slot--right-front {
+    display: none;
+  }
+  .diorama-slot--left-front { left: 6%; bottom: 30px; }
+  .diorama-slot--right-mid  { right: 6%; bottom: 30px; }
 }
 
 .hero-portal-scroll {
@@ -781,6 +889,15 @@
   z-index: 2;
 }
 
+@media (max-width: 860px) {
+  .hero-revealed-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 10px;
+    max-width: 340px;
+    padding: 0 6px;
+  }
+}
+
 .hero-revealed-book {
   width: 100%;
   transition: transform 0.35s var(--ease-editorial);
@@ -806,18 +923,15 @@
 
 @media (max-width: 860px) {
   .hero-portal-scroll {
-    height: auto;
+    height: 240vh;
   }
   .hero-portal-sticky {
-    position: relative;
+    position: sticky;
     top: 0;
-    height: auto;
-    min-height: 0;
-    padding: 26px 0 36px;
-  }
-  .portal-curtain,
-  .hero-inner-shelf-reveal {
-    display: none;
+    height: 100svh;
+    height: 100dvh;
+    min-height: 520px;
+    padding: 0;
   }
 }
 
@@ -1908,14 +2022,28 @@
 }
 
 /* ===================== 404 PAGE ===================== */
+#read-shelf,
+#to-read-shelf,
+#featured-read {
+  scroll-margin-top: 94px;
+}
+
+@media (max-width: 600px) {
+  #read-shelf,
+  #to-read-shelf,
+  #featured-read {
+    scroll-margin-top: 126px;
+  }
+}
+
 .notfound-section {
   position: relative;
-  min-height: calc(100vh - 84px);
+  min-height: 100dvh;
   background: var(--cream);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 50px 20px;
+  padding: 116px 20px 50px;
   overflow: hidden;
   text-align: center;
 }

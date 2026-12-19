@@ -79,48 +79,74 @@ export const READING_MOMENTS = [
 export const INITIAL_BOOKS = [
   // ================= ALREADY READ (Featured & Main Screen Shelf) =================
   {
-    id: 'harry-potter-ps',
-    coverImage: '/assets/covers/harry-potter-ps.jpg',
-    title: 'Harry Potter and the Philosopher’s Stone',
-    author: 'J. K. Rowling',
-    genre: 'Fantasy',
+    id: 'morisaki-bookshop',
+    coverImage: '/assets/covers/morisaki-bookshop.jpg',
+    title: 'Days at the Morisaki Bookshop',
+    author: 'Satoshi Yagisawa',
+    genre: 'Classic',
     status: 'read',
     featured: true,
     rating: 5,
-    pages: 309,
-    year: 1997,
-    finishedDate: 'Oct 2026',
+    pages: 160,
+    year: 2022,
+    finishedDate: 'Dec 2026',
     shelfGroup: 'New Reads',
-    coverStyle: 'crest',
-    palette: { bg: '#1D332B', accent: '#CBB17A', text: '#F4EDE0', secondary: '#2D4C40' },
-    shortTag: 'Best-Seller · Re-read',
+    coverStyle: 'arch',
+    palette: { bg: '#2B4A5B', accent: '#E8D6B3', text: '#F5EFE4', secondary: '#1B303C' },
+    shortTag: 'Featured · Cozy Japanese Fiction',
     summary: [
-      'On his eleventh birthday, Harry Potter discovers that the quiet, unremarkable life he has endured in the cupboard under the stairs at Privet Drive is merely the prologue to an extraordinary truth: he is a wizard, already famous across a hidden world he never knew existed.',
-      'Summoned by an owl-delivered letter to Hogwarts School of Witchcraft and Wizardry, Harry steps through a concealed barrier onto the scarlet steam train and finds warmth, loyalty, and wonder for the very first time. Alongside steadfast friends Ron Weasley and Hermione Granger, he navigates shifting staircases, candlelit feasts, and potions classes that gleam like liquid starlight.',
-      'Beneath the enchantment lies a growing shadow. When the trio uncovers clues about a guarded artifact hidden beneath the third-floor corridor — the legendary Philosopher’s Stone capable of granting immortality — Harry must confront the lingering echo of Lord Voldemort and learn that courage, friendship, and love are the deepest magic of all.'
+      'Hidden along the quiet book-lined lanes of Tokyo’s Jimbocho district sits the Morisaki Bookshop — a tiny, sunlit sanctuary piled high with secondhand novels and decades of whispered stories. When twenty-five-year-old Takako’s heart is quietly broken, she accepts an unexpected offer from her eccentric uncle Satoru to move into the narrow room upstairs.',
+      'Arriving with no plans and little love for reading, Takako slowly sheds the weight of past disappointments among dust motes, pour-over coffee, and late-night conversations with neighborhood regulars. Every afternoon behind the wooden counter introduces her to a new writer, a gentler pace, and the comforting rhythm of starting over.',
+      'Warm, unhurried, and deeply tender, Yagisawa’s beloved novel is a love letter to independent bookshops — reminding every reader that sometimes the quietest rooms hold the very words we needed to heal.'
     ],
     quotes: [
-      'It does not do to dwell on dreams and forget to live.',
-      'There are some things you can’t share without ending up liking each other.'
+      'When you’re sad, you should always go somewhere where books are waiting for you.',
+      'No matter how far apart we might be, or how much time passes, we can always meet again inside a story.'
     ],
-    notes: 'Re-reading this as an adult feels like returning home in autumn. Every chapter hums with cozy hearth-light, quiet wonder, and unmistakable heart.',
+    notes: 'Like wrapping up beside a warm Tokyo café window on a rainy afternoon. Short, luminous, and endlessly comforting.',
     reviews: [
       {
         reader: 'Personal Note',
         rating: 5,
-        text: 'An evergreen comfort read. The world-building unfolds so effortlessly that even familiar chapters feel alive with magic.'
+        text: 'One of the gentlest, most restorative novels I have ever read. Made me want to spend an entire Sunday lost in secondhand shelves.'
       },
       {
         reader: 'Reading Club',
         rating: 5,
-        text: 'Very warm pacing and unforgettable characters. You immediately remember the feeling of opening a book for the first time.'
+        text: 'Quiet, atmospheric, and deeply healing. Takako and Uncle Satoru feel like people you would genuinely love to share coffee with.'
       },
       {
         reader: 'Margin Log',
-        rating: 4,
-        text: 'My favorite sequence remains Diagon Alley and the Mirror of Erised — bittersweet, imaginative, and timeless.'
+        rating: 5,
+        text: 'The Jimbocho neighborhood descriptions are pure magic — cozy rain, warm wooden counters, and timeless bookshop charm.'
       }
     ]
+  },
+  {
+    id: 'november-9',
+    coverImage: '/assets/covers/november-9.jpg',
+    title: 'November 9',
+    author: 'Colleen Hoover',
+    genre: 'Romance',
+    status: 'read',
+    rating: 4,
+    pages: 320,
+    year: 2015,
+    finishedDate: 'Nov 2026',
+    shelfGroup: 'New Reads',
+    coverStyle: 'bloom',
+    palette: { bg: '#2C3144', accent: '#E5B4A8', text: '#F6F1EE', secondary: '#1B1E2A' },
+    summary: [
+      'Fallon meets Ben, an aspiring novelist, on the very last day before she moves across the country from Los Angeles to New York. Their immediate chemistry turns one spontaneous farewell dinner into an unforgettable promise: they will meet on the exact same date — November 9 — once every year for five years, with zero contact in between.',
+      'Over each fleeting autumn reunion, Fallon rebuilds her confidence and dreams while Ben quietly writes a novel inspired by their unfolding lives. Between laughter, timing, and tender honesty, the gap between fiction and memory begins to blur in surprising ways.',
+      'Emotional, clever, and impossible to put down once the final November arrives, it captures how one single day a year can quietly reshape an entire heart.'
+    ],
+    quotes: [
+      'You’ll never be able to find yourself if you’re lost in someone else.',
+      'When you find love, you take it. You grab it with both hands and you do everything in your power not to let it go.'
+    ],
+    notes: 'That twist in the later chapters caught me completely off guard! A crisp, heartfelt page-turner perfect for an autumn weekend.',
+    reviews: []
   },
   {
     id: '1984',
