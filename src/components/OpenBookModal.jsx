@@ -450,12 +450,6 @@ export default function OpenBookModal({
               </AnimatePresence>
               </div>
 
-              {/* Vintage Ex Libris Personal Bookplate Stamp */}
-              <div className="ex-libris-plate" aria-label="Ex Libris Siddharth Jain">
-                <span className="ex-libris-top">✦ Ex Libris ✦</span>
-                <span className="ex-libris-name">Siddharth Jain</span>
-              </div>
-
               <div className="page-number-foot">
                 {activeTab === 'summary' ? (
                   <>

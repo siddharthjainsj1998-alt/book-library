@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -18,8 +18,10 @@ import {
 } from 'lucide-react';
 
 export default function Navbar({
+  books = [],
   searchQuery,
   onSearchChange,
+  onOpenBook,
   readCount,
   toReadCount,
   onOpenAddModal,
@@ -47,17 +49,44 @@ export default function Navbar({
   });
 
   const [audioOpen, setAudioOpen] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
   const popRef = useRef(null);
+  const searchRef = useRef(null);
 
   useEffect(() => {
     const onOutside = (e) => {
       if (popRef.current && !popRef.current.contains(e.target)) {
         setAudioOpen(false);
       }
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setSearchFocused(false);
+      }
     };
-    if (audioOpen) document.addEventListener('mousedown', onOutside);
+    document.addEventListener('mousedown', onOutside);
     return () => document.removeEventListener('mousedown', onOutside);
-  }, [audioOpen]);
+  }, []);
+
+  // Instant live matching results across Already Read, Currently Reading & Future List
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return books
+      .filter((b) => {
+        const hay = [
+          b.title,
+          b.author,
+          b.genre,
+          b.notes,
+          ...(b.summary || [])
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 6);
+  }, [books, searchQuery]);
+
+  const showDropdown = searchFocused && searchQuery.trim().length > 0;
 
   const ThemeIcon = themeMode === 'midnight' ? Moon : themeMode === 'dusk' ? Coffee : Sun;
   const themeLabel =
@@ -67,6 +96,12 @@ export default function Navbar({
         ? 'Warm Sepia Café'
         : 'Morning Light';
   const soundActive = rainOn || fireOn;
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    setSearchFocused(false);
+    onNavigate('read-shelf');
+  };
 
   return (
     <header className={`navbar-wrap ${scrolled ? 'scrolled' : ''}`}>
@@ -88,13 +123,23 @@ export default function Navbar({
             bookheart<span className="brand-dot">.</span>
           </button>
 
-          <div className="nav-search" role="search">
+          <form
+            className="nav-search"
+            role="search"
+            ref={searchRef}
+            onSubmit={handleSearchSubmit}
+          >
             <input
-              type="search"
+              type="text"
               value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              onChange={(e) => {
+                onSearchChange(e.target.value);
+                setSearchFocused(true);
+              }}
               placeholder="Search a book, author, or genre..."
               aria-label="Search library"
+              autoComplete="off"
             />
             {searchQuery && (
               <button
@@ -103,11 +148,80 @@ export default function Navbar({
                 onClick={() => onSearchChange('')}
                 aria-label="Clear search"
               >
-                <X size={13} />
+                <X size={13} strokeWidth={2.5} />
               </button>
             )}
             <Search size={16} className="nav-search-icon" aria-hidden="true" />
-          </div>
+
+            {/* Live Instant Search Dropdown */}
+            <AnimatePresence>
+              {showDropdown && (
+                <motion.div
+                  className="search-dropdown"
+                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                  transition={{ duration: 0.18 }}
+                  role="listbox"
+                  aria-label="Matching books"
+                >
+                  {searchResults.length === 0 ? (
+                    <div className="search-dropdown-empty">
+                      No books match “{searchQuery}”.
+                    </div>
+                  ) : (
+                    <>
+                      <div className="search-dropdown-head">
+                        <span>{searchResults.length} matching {searchResults.length === 1 ? 'book' : 'books'}</span>
+                        <button
+                          type="button"
+                          className="search-view-all-btn"
+                          onClick={() => {
+                            setSearchFocused(false);
+                            onNavigate('read-shelf');
+                          }}
+                        >
+                          Show on shelf →
+                        </button>
+                      </div>
+                      {searchResults.map((book) => (
+                        <button
+                          key={book.id}
+                          type="button"
+                          role="option"
+                          className="search-result-item"
+                          onClick={() => {
+                            setSearchFocused(false);
+                            if (onOpenBook) onOpenBook(book);
+                          }}
+                        >
+                          <div className="search-result-cover">
+                            {book.coverImage ? (
+                              <img src={book.coverImage} alt="" />
+                            ) : (
+                              <div
+                                className="search-result-cover-fallback"
+                                style={{ background: book.palette?.bg || '#55324C' }}
+                              >
+                                {book.title.charAt(0)}
+                              </div>
+                            )}
+                          </div>
+                          <div className="search-result-text">
+                            <strong>{book.title}</strong>
+                            <span>{book.author} · {book.genre}</span>
+                          </div>
+                          <span className={`search-status-pill ${book.status}`}>
+                            {book.status === 'read' ? 'Read' : book.status === 'reading' ? 'Reading' : 'Queue'}
+                          </span>
+                        </button>
+                      ))}
+                    </>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </form>
 
           <div className="nav-actions">
             <button
@@ -142,7 +256,6 @@ export default function Navbar({
               <span className="nav-badge">{toReadCount}</span>
             </button>
 
-            {/* Bookshop Passport Stamps */}
             <button
               type="button"
               className="nav-icon-btn"
@@ -153,7 +266,6 @@ export default function Navbar({
               <Stamp size={17} strokeWidth={1.8} />
             </button>
 
-            {/* Ambient Soundscape Popover */}
             <div className="nav-popover-wrap" ref={popRef}>
               <button
                 type="button"
@@ -231,7 +343,6 @@ export default function Navbar({
               </AnimatePresence>
             </div>
 
-            {/* Day / Dusk / Midnight Mode Toggle */}
             <button
               type="button"
               className="nav-icon-btn"
@@ -242,7 +353,6 @@ export default function Navbar({
               <ThemeIcon size={17} strokeWidth={1.9} />
             </button>
 
-            {/* Pond Ripples Toggle */}
             <button
               type="button"
               className={`nav-icon-btn ${ripplesEnabled ? 'nav-icon-btn--active' : ''}`}

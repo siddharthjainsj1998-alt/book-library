@@ -397,11 +397,13 @@ export default function App() {
         <PetalBurst triggerKey={petalKey} />
 
         <Navbar
+          books={books}
           searchQuery={searchQuery}
           onSearchChange={(q) => {
             setSearchQuery(q);
             if (show404) setShow404(false);
           }}
+          onOpenBook={handleOpenBook}
           readCount={readBooks.length}
           toReadCount={toReadBooks.length}
           onOpenAddModal={(defaultStatus) => setAddModalStatus(defaultStatus)}

@@ -298,16 +298,26 @@
 
 /* ===================== EX LIBRIS BOOKPLATE + COVER UPLOAD + PREV/NEXT ===================== */
 .ex-libris-plate {
-  margin-top: 12px;
+  margin-top: 10px;
+  margin-bottom: 6px;
   align-self: center;
   padding: 6px 18px;
-  border: 1.5px double rgba(85, 50, 76, 0.42);
+  border: 1.5px double rgba(85, 50, 76, 0.5);
   border-radius: 6px;
-  background: rgba(214, 231, 195, 0.16);
+  background: rgba(214, 231, 195, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
   line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.ex-libris-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #221A20 !important;
 }
 
 .ex-libris-top {

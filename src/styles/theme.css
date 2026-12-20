@@ -441,3 +441,134 @@ img {
 :root[data-theme='midnight'] .hero-title--diorama span {
   color: #D6E7C3 !important;
 }
+
+/* Crisp theme-aware search bar & dropdown contrast across ALL 3 modes */
+:root[data-theme='morning'] .nav-search input,
+:root[data-theme='dusk'] .nav-search input {
+  background-color: #FAF8F5;
+  color: #1B181B;
+  caret-color: #55324C;
+}
+
+:root[data-theme='dusk'] .nav-search input {
+  background-color: #FAF3E6;
+  color: #241A18;
+  caret-color: #5C323B;
+}
+
+:root[data-theme='midnight'] .nav-search input {
+  background-color: #211726;
+  color: #F5EFF4;
+  border-color: rgba(203, 224, 181, 0.28);
+  caret-color: #D6E7C3;
+}
+
+:root[data-theme='midnight'] .nav-search input::placeholder {
+  color: #B4A3B3;
+}
+
+:root[data-theme='midnight'] .nav-search input:focus {
+  background-color: #281C2E;
+  border-color: var(--pistachio);
+  box-shadow: 0 0 0 3px rgba(214, 231, 195, 0.22);
+}
+
+:root[data-theme='midnight'] .nav-search-icon {
+  color: #D6E7C3;
+}
+
+:root[data-theme='midnight'] .nav-search-clear {
+  color: #D6E7C3;
+}
+
+:root[data-theme='midnight'] .nav-search-clear:hover {
+  background: rgba(214, 231, 195, 0.16);
+  color: #FFFFFF;
+}
+
+/* Keep the parchment pages inside the Open-Book modal permanently crisp ink-on-paper in ALL themes! */
+.openbook-stack-left,
+.openbook-stack-right {
+  color: #1E1A1D;
+}
+
+.openbook-book-title,
+.openbook-specs-grid .spec-val,
+.ex-libris-name,
+.chapter-heading,
+.summary-prose,
+.notes-textarea,
+.quote-item {
+  color: #221A20 !important;
+}
+
+.openbook-book-author,
+.openbook-quote-highlight,
+.page-running-head,
+.page-number-foot,
+.spec-label {
+  color: #524650 !important;
+}
+
+.ex-libris-plate {
+  background: rgba(214, 231, 195, 0.28) !important;
+  border-color: rgba(85, 50, 76, 0.5) !important;
+  flex-shrink: 0;
+}
+
+.ex-libris-top {
+  color: #55324C !important;
+}
+
+.openbook-status-badge--read {
+  background: rgba(91, 121, 64, 0.18) !important;
+  color: #364B24 !important;
+}
+
+.openbook-status-badge--toread {
+  background: rgba(139, 74, 53, 0.16) !important;
+  color: #7A3724 !important;
+}
+
+.openbook-stack-left .pill-btn--cream,
+.openbook-stack-left .pill-btn--ghost {
+  background: #FFFFFF !important;
+  color: #221A20 !important;
+  border-color: #D2C6CE !important;
+}
+
+.openbook-stack-right .page-tab-btn {
+  background: rgba(85, 50, 76, 0.1) !important;
+  color: #3B2835 !important;
+  border-color: rgba(85, 50, 76, 0.18) !important;
+}
+
+.openbook-stack-right .page-tab-btn.active {
+  background: #55324C !important;
+  color: #FAF6F8 !important;
+}
+
+.openbook-stack-right .notes-textarea {
+  background: #FFFDF9 !important;
+  border-color: #D5C8CF !important;
+}
+
+.openbook-stack-right .quote-item {
+  background: rgba(85, 50, 76, 0.07) !important;
+}
+
+.openbook-stack-right .page-turn-btn {
+  background: rgba(85, 50, 76, 0.12) !important;
+  color: #55324C !important;
+}
+
+.openbook-nav-fab {
+  background: #FAF6F8 !important;
+  color: #55324C !important;
+  border-color: rgba(85, 50, 76, 0.2) !important;
+}
+
+.openbook-nav-fab:hover {
+  background: #D6E7C3 !important;
+  color: #2B1826 !important;
+}
