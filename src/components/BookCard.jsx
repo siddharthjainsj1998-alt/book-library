@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Check, Star, X } from 'lucide-react';
+import { Check, Star, X } from 'lucide-react';
 import BookCover from './BookCover';
 import { getBookSeriesBadge } from '../utils/seriesHelper';
 
@@ -81,10 +81,6 @@ export default function BookCard({ book, index = 0, onOpenBook, allowRemove = fa
         <div className="book-tilt-inner">
           <BookCover book={book} />
           <div className="book-magnetic-glare" aria-hidden="true" />
-        </div>
-        <div className="book-hover-open-pill">
-          <BookOpen size={12} />
-          Open Pages
         </div>
       </div>
 

@@ -16,7 +16,7 @@ createRoot(document.getElementById('root')).render(
 );
 
 // Register offline-capable PWA service worker (free, native browser API)
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });

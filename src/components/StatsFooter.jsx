@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, Instagram, BookOpen, Heart, Share2, Download, Upload, Sparkles, HelpCircle } from 'lucide-react';
+import { RotateCcw, Instagram, BookOpen, Heart, Share2, Download, Upload, Sparkles, HelpCircle, Smartphone } from 'lucide-react';
 
 export default function StatsFooter({
   readCount,
@@ -9,6 +9,7 @@ export default function StatsFooter({
   onOpenAddModal,
   onOpenWrapped,
   onOpenQuiz,
+  onOpenInstall,
   onExportJson,
   onImportJson,
   onResetLibrary
@@ -134,6 +135,15 @@ export default function StatsFooter({
               <div className="footer-col">
                 <h4>Archive &amp; Backup</h4>
                 <ul>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={onOpenInstall}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: 'var(--pistachio)', fontWeight: 600 }}
+                    >
+                      <Smartphone size={12} /> Install Mobile App
+                    </button>
+                  </li>
                   <li>
                     <button
                       type="button"

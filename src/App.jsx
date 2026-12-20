@@ -26,6 +26,7 @@ import RecommendationsPanel from './components/RecommendationsPanel';
 import ReadingPassportModal from './components/ReadingPassportModal';
 import WrappedModal from './components/WrappedModal';
 import QuoteQuizModal from './components/QuoteQuizModal';
+import InstallAppModal from './components/InstallAppModal';
 import SeasonalOverlay from './components/SeasonalOverlay';
 import BookCard from './components/BookCard';
 import GenrePills from './components/GenrePills';
@@ -78,6 +79,9 @@ export default function App() {
   const [passportOpen, setPassportOpen] = useState(false);
   const [wrappedOpen, setWrappedOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
   const [show404, setShow404] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [ripplesEnabled, setRipplesEnabled] = useState(true);
@@ -120,6 +124,40 @@ export default function App() {
     window.clearTimeout(window.__bookheartToastTimer);
     window.__bookheartToastTimer = window.setTimeout(() => setToast(null), undoBook ? 5500 : 2900);
   }, []);
+
+  useEffect(() => {
+    const checkStandalone = () =>
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    if (checkStandalone()) setIsInstalled(true);
+
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    const onInstalled = () => {
+      setIsInstalled(true);
+      setDeferredPrompt(null);
+      setInstallOpen(false);
+      showToast('bookheart. installed to your device!');
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, [showToast]);
+
+  const handleTriggerNativeInstall = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      setDeferredPrompt(null);
+      setInstallOpen(false);
+    }
+  };
 
   const firePetals = useCallback(() => {
     setPetalKey(Date.now());
@@ -657,6 +695,7 @@ export default function App() {
           onOpenAddModal={(status) => setAddModalStatus(status)}
           onOpenWrapped={() => setWrappedOpen(true)}
           onOpenQuiz={() => setQuizOpen(true)}
+          onOpenInstall={() => setInstallOpen(true)}
           onExportJson={handleExportJson}
           onImportJson={handleImportJson}
           onResetLibrary={handleResetLibrary}
@@ -702,6 +741,17 @@ export default function App() {
         <AnimatePresence>
           {quizOpen && (
             <QuoteQuizModal books={books} onCorrectAnswer={firePetals} onClose={() => setQuizOpen(false)} />
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {installOpen && (
+            <InstallAppModal
+              deferredPrompt={deferredPrompt}
+              isInstalled={isInstalled}
+              onTriggerNativeInstall={handleTriggerNativeInstall}
+              onClose={() => setInstallOpen(false)}
+            />
           )}
         </AnimatePresence>
 

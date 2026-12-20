@@ -698,3 +698,59 @@
   font-size: 0.68rem;
   font-weight: 700;
 }
+
+/* ===================== INSTALL APP MODAL ===================== */
+.install-success-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--pistachio-soft);
+  color: var(--pistachio-deep);
+  font-size: 0.9rem;
+}
+
+.install-http-note {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(196, 130, 74, 0.12);
+  border: 1px solid rgba(196, 130, 74, 0.35);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.install-http-note code {
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.install-steps-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--cream);
+  border: 1px solid var(--cream-border);
+}
+
+.install-steps-card h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.install-steps-card ol {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}

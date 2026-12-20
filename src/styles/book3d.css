@@ -168,32 +168,7 @@
   opacity: 1;
 }
 
-.book-hover-open-pill {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  opacity: 0;
-  z-index: 7;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(247, 241, 232, 0.96);
-  color: var(--ink);
-  font-size: 0.7rem;
-  font-weight: 600;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 8px 18px -8px rgba(20, 22, 16, 0.45);
-  transition: opacity 0.3s ease, transform 0.35s var(--ease-editorial);
-}
-
-.book-card:hover .book-hover-open-pill,
-.book-card:focus-visible .book-hover-open-pill {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
+/* Hover open pill removed so real novel covers remain completely unobstructed */
 
 .book-meta {
   display: flex;
