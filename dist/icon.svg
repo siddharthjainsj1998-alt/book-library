@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#55324C"/>
+  <circle cx="256" cy="256" r="186" fill="none" stroke="#D6E7C3" stroke-width="6" stroke-dasharray="14 14" opacity="0.45"/>
+  <!-- Open book emblem -->
+  <path d="M128 190 Q192 162 256 206 Q320 162 384 190 V336 Q320 306 256 350 Q192 306 128 336 Z" fill="#F7F3EE" stroke="#D6E7C3" stroke-width="10" stroke-linejoin="round"/>
+  <line x1="256" y1="206" x2="256" y2="350" stroke="#55324C" stroke-width="10"/>
+  <!-- Cute bookmark ribbon -->
+  <path d="M306 190 V272 L326 254 L346 272 V190" fill="#A8C68A"/>
+  <!-- Subtle sparkle -->
+  <path d="M256 108 L266 134 L292 144 L266 154 L256 180 L246 154 L220 144 L246 134 Z" fill="#D6E7C3"/>
+</svg>

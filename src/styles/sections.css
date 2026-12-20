@@ -138,6 +138,12 @@
   transform: translateY(-1px);
 }
 
+.nav-icon-btn--active {
+  background-color: rgba(214, 231, 195, 0.2);
+  border-color: rgba(214, 231, 195, 0.55);
+  color: var(--pistachio);
+}
+
 .nav-icon-btn--primary {
   background-color: #FFFFFF;
   color: var(--plum-deep);

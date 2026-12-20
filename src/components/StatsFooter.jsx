@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, Instagram, BookOpen, Heart, Share2 } from 'lucide-react';
+import { RotateCcw, Instagram, BookOpen, Heart, Share2, Download, Upload, Sparkles, HelpCircle } from 'lucide-react';
 
 export default function StatsFooter({
   readCount,
@@ -7,9 +7,13 @@ export default function StatsFooter({
   totalPages,
   onNavigate,
   onOpenAddModal,
+  onOpenWrapped,
+  onOpenQuiz,
+  onExportJson,
+  onImportJson,
   onResetLibrary
 }) {
-  const yearlyGoal = 24;
+  const yearlyGoal = 30;
   const pct = Math.min(100, Math.round((readCount / yearlyGoal) * 100));
   const radius = 38;
   const circumference = 2 * Math.PI * radius;
@@ -30,8 +34,8 @@ export default function StatsFooter({
       </svg>
 
       <div className="container">
-        <div className="footer-grid">
-          {/* Yearly Goal Ring Card (Inspired by reference QR card) */}
+        <div className="footer-grid footer-grid--nomap">
+          {/* Yearly Goal Ring Card */}
           <div className="footer-goal-card">
             <div className="goal-ring-wrap">
               <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -68,7 +72,7 @@ export default function StatsFooter({
           </div>
 
           {/* Navigation Columns + Stats Pills */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             <div className="footer-links-area">
               <div className="footer-col">
                 <h4>Shelves</h4>
@@ -80,7 +84,7 @@ export default function StatsFooter({
                   </li>
                   <li>
                     <button type="button" onClick={() => onNavigate('featured-read')}>
-                      Featured Read
+                      Featured &amp; Highlights
                     </button>
                   </li>
                   <li>
@@ -110,6 +114,16 @@ export default function StatsFooter({
                     </button>
                   </li>
                   <li>
+                    <button type="button" onClick={onOpenWrapped} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <Sparkles size={12} /> bookheart. Wrapped
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" onClick={onOpenQuiz} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <HelpCircle size={12} /> Quote Guessing Quiz
+                    </button>
+                  </li>
+                  <li>
                     <button type="button" onClick={() => onNavigate('404-preview')}>
                       Preview 404 Page
                     </button>
@@ -118,12 +132,36 @@ export default function StatsFooter({
               </div>
 
               <div className="footer-col">
-                <h4>Archive</h4>
+                <h4>Archive &amp; Backup</h4>
                 <ul>
                   <li>
-                    <span style={{ fontSize: '0.82rem', color: 'rgba(250, 246, 248, 0.82)' }}>
-                      Saved locally in browser
-                    </span>
+                    <button
+                      type="button"
+                      onClick={onExportJson}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                    >
+                      <Download size={12} /> Export Backup (.json)
+                    </button>
+                  </li>
+                  <li>
+                    <label
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5,
+                        fontSize: '0.82rem',
+                        color: 'rgba(250, 246, 248, 0.82)',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <Upload size={12} /> Import Backup (.json)
+                      <input
+                        type="file"
+                        accept=".json,application/json"
+                        onChange={onImportJson}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
                   </li>
                   <li>
                     <button
@@ -132,7 +170,7 @@ export default function StatsFooter({
                       style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
                     >
                       <RotateCcw size={12} />
-                      Restore Demo Shelf
+                      Restore Default Shelf
                     </button>
                   </li>
                 </ul>
@@ -154,37 +192,49 @@ export default function StatsFooter({
               </div>
             </div>
           </div>
-
-          {/* Aesthetic Minimal Reading Map Graphic (Inspired by reference bottom-right map tile) */}
-          <div className="footer-map-card" aria-label="Decorative literary neighborhood map">
-            <svg viewBox="0 0 260 156" width="100%" height="156" style={{ display: 'block' }}>
-              <rect width="260" height="156" fill="#EFEAE3" />
-              <path d="M0 30 L260 72 M0 94 L260 40 M50 0 L108 156 M168 0 L132 156 M220 0 L248 156" stroke="#FFFFFF" strokeWidth="7" />
-              <path d="M18 124 L260 112" stroke="#FFFFFF" strokeWidth="5" />
-              <rect x="64" y="54" width="46" height="32" rx="4" fill="#D6E7C3" opacity="0.85" />
-              <rect x="166" y="76" width="48" height="28" rx="4" fill="#D6E7C3" opacity="0.7" />
-              <circle cx="122" cy="68" r="9" fill="#55324C" />
-              <circle cx="122" cy="68" r="3.5" fill="#D6E7C3" />
-              <circle cx="72" cy="40" r="6" fill="#998191" />
-              <circle cx="204" cy="96" r="6" fill="#998191" />
-              <text x="14" y="144" fontFamily="DM Sans, sans-serif" fontSize="9.5" fill="#433B42" fontWeight="600">
-                bookheart. reading corners
-              </text>
-            </svg>
-          </div>
         </div>
 
+        <div className="footer-shortcuts-strip" aria-label="Keyboard shortcuts">
+          <span><kbd>/</kbd> Search</span>
+          <span><kbd>A</kbd> Add Book</span>
+          <span><kbd>S</kbd> Shelf View</span>
+          <span><kbd>P</kbd> Passport</span>
+          <span><kbd>W</kbd> Wrapped</span>
+          <span><kbd>Q</kbd> Quiz</span>
+          <span><kbd>T</kbd> Theme</span>
+          <span><kbd>←</kbd><kbd>→</kbd> Flip Books</span>
+        </div>
+
+        {/* Bottom Colophon with Signature */}
         <div className="footer-bottom-bar">
-          <span>
-            Made with <Heart size={12} style={{ verticalAlign: '-2px', fill: '#D6E7C3', color: '#D6E7C3' }} /> for quiet afternoons &amp; dog-eared pages · bookheart.
-          </span>
+          <div className="footer-signature-block">
+            <span className="footer-sig-label">
+              Curated with <Heart size={11} style={{ verticalAlign: '-1px', fill: '#D6E7C3', color: '#D6E7C3' }} /> by
+            </span>
+            <span className="footer-sig-name">
+              Siddharth Jain
+              <svg viewBox="0 0 180 14" className="footer-sig-flourish" aria-hidden="true">
+                <path
+                  d="M3 10 C46 2, 128 2, 177 8"
+                  stroke="#D6E7C3"
+                  strokeWidth="1.6"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <span style={{ opacity: 0.78, fontSize: '0.76rem' }}>bookheart.</span>
             <BookOpen size={16} />
             <Instagram size={16} />
             <Share2 size={16} />
           </div>
         </div>
       </div>
+
+      <div className="footer-giant-watermark" aria-hidden="true">bookheart.</div>
     </footer>
   );
 }

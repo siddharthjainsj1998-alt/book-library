@@ -1,15 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookmarkPlus, CheckCircle2, Plus, BookOpen, Trash2 } from 'lucide-react';
+import {
+  BookmarkPlus,
+  CheckCircle2,
+  Plus,
+  BookOpen,
+  Trash2,
+  GripVertical,
+  Play
+} from 'lucide-react';
 import BookCover from './BookCover';
 
 export default function ToReadSection({
   books,
   onOpenBook,
   onMarkAsRead,
+  onStartReading,
   onDeleteBook,
+  onReorderBooks,
   onOpenAddModal
 }) {
+  const [draggedId, setDraggedId] = useState(null);
+  const [overId, setOverId] = useState(null);
+
+  const handleDrop = (targetId) => {
+    if (draggedId && targetId && draggedId !== targetId && onReorderBooks) {
+      onReorderBooks(draggedId, targetId);
+    }
+    setDraggedId(null);
+    setOverId(null);
+  };
+
   return (
     <section className="toread-section" id="to-read-shelf">
       <svg
@@ -27,10 +48,10 @@ export default function ToReadSection({
       <div className="container">
         <div className="toread-header">
           <div className="shelf-title-group">
-            <span className="shelf-eyebrow">Future Library · Reading Queue</span>
+            <span className="shelf-eyebrow">Future Library · Drag to Reorder Queue</span>
             <h2 className="shelf-title">Books to Read Next</h2>
             <p className="shelf-subtitle">
-              Add stories waiting on your wishlist. Once finished, mark one as read to move it smoothly onto your main showcase.
+              Drag cards to prioritize your queue, click <strong>Start Reading</strong> to move one to the bookmark slider, or mark finished anytime.
             </p>
           </div>
 
@@ -64,17 +85,32 @@ export default function ToReadSection({
                 <motion.article
                   key={book.id}
                   layout
-                  className="toread-card"
+                  draggable
+                  onDragStart={() => setDraggedId(book.id)}
+                  onDragEnd={() => { setDraggedId(null); setOverId(null); }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (overId !== book.id) setOverId(book.id);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    handleDrop(book.id);
+                  }}
+                  className={`toread-card ${draggedId === book.id ? 'dragging' : ''} ${overId === book.id && draggedId !== book.id ? 'drag-over' : ''}`}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   exit={{ opacity: 0, scale: 0.9, y: -14 }}
                   transition={{
-                    duration: 0.45,
-                    delay: Math.min(idx * 0.05, 0.3),
+                    duration: 0.42,
+                    delay: Math.min(idx * 0.04, 0.25),
                     ease: [0.22, 1, 0.36, 1]
                   }}
                 >
+                  <span className="toread-drag-handle" title="Drag to reorder" aria-hidden="true">
+                    <GripVertical size={14} />
+                  </span>
+
                   <div
                     className="toread-cover-mini"
                     onClick={() => onOpenBook(book)}
@@ -100,7 +136,7 @@ export default function ToReadSection({
                           book.priority === 'High' ? 'priority-chip--high' : ''
                         }`}
                       >
-                        {book.priority || 'Planned'} Priority
+                        #{idx + 1} · {book.priority || 'Planned'}
                       </span>
                       <span className="book-meta-genre">{book.genre}</span>
                     </div>
@@ -119,20 +155,31 @@ export default function ToReadSection({
                     </p>
 
                     <div className="toread-actions">
+                      {onStartReading && (
+                        <button
+                          type="button"
+                          className="toread-start-btn"
+                          onClick={() => onStartReading(book.id)}
+                          title="Move to Currently Reading"
+                        >
+                          <Play size={11} fill="currentColor" />
+                          Start
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="toread-mark-btn"
                         onClick={() => onMarkAsRead(book.id)}
                       >
                         <CheckCircle2 size={13} />
-                        Mark as Read
+                        Done
                       </button>
                       <button
                         type="button"
                         className="toread-open-btn"
                         onClick={() => onOpenBook(book)}
                       >
-                        <BookOpen size={12} style={{ verticalAlign: '-1px', marginRight: 4 }} />
+                        <BookOpen size={12} style={{ verticalAlign: '-1px', marginRight: 3 }} />
                         Open
                       </button>
                       <button

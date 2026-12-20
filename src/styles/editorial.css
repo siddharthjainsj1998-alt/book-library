@@ -1,0 +1,863 @@
+/* ===================== READING PROGRESS THREAD ===================== */
+.navbar {
+  position: relative;
+  overflow: visible;
+}
+
+.nav-progress-thread {
+  position: absolute;
+  bottom: -1px;
+  left: 26px;
+  right: 26px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D6E7C3, #A8C68A, #FAF6F8);
+  transform-origin: 0% 50%;
+  box-shadow: 0 0 10px rgba(214, 231, 195, 0.72);
+  pointer-events: none;
+}
+
+/* ===================== KINETIC QUOTE MARQUEE RIBBON ===================== */
+.quote-marquee-band {
+  background: var(--plum);
+  color: #F7F1F5;
+  overflow: hidden;
+  padding: 15px 0;
+  border-top: 1px solid rgba(214, 231, 195, 0.22);
+  border-bottom: 1px solid rgba(214, 231, 195, 0.22);
+  position: relative;
+  z-index: 5;
+}
+
+.quote-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 44px;
+  align-items: center;
+  animation: bookheartMarquee 48s linear infinite;
+}
+
+.quote-marquee-band:hover .quote-marquee-track {
+  animation-play-state: paused;
+}
+
+.quote-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: rgba(250, 246, 248, 0.92);
+}
+
+.quote-marquee-star {
+  color: var(--pistachio);
+  font-style: normal;
+  font-size: 0.82rem;
+  display: inline-block;
+}
+
+@keyframes bookheartMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===================== MAGNETIC 3D TILT BOOK CARDS ===================== */
+.book-cover-stage--tilt {
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  --glare-x: 50%;
+  --glare-y: 35%;
+  --glare-o: 0;
+  perspective: 950px;
+}
+
+.book-tilt-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.book-card:hover .book-tilt-inner {
+  transform: translateY(-8px) rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+}
+
+.book-magnetic-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 10px 10px 3px;
+  pointer-events: none;
+  z-index: 6;
+  opacity: var(--glare-o);
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  transition: opacity 0.25s ease;
+}
+
+/* Prevent double CSS rotation when tilt wrapper is handling it */
+.book-cover-stage--tilt .book-card:hover .book-cover-3d,
+.book-card:hover .book-cover-stage--tilt .book-cover-3d {
+  transform: none;
+}
+
+/* ===================== VIEW SWITCHER (Grid <-> 3D Spines) ===================== */
+.shelf-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1px solid var(--cream-border);
+  box-shadow: 0 4px 12px -8px rgba(54, 28, 48, 0.22);
+}
+
+.shelf-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.22s var(--ease-editorial);
+}
+
+.shelf-view-btn:hover {
+  color: var(--plum);
+}
+
+.shelf-view-btn.active {
+  background: var(--plum);
+  color: #FAF6F8;
+  box-shadow: 0 4px 10px -4px rgba(54, 28, 48, 0.45);
+}
+
+/* ===================== INTERACTIVE 3D STANDING BOOK SPINES SHELF ===================== */
+.spine-shelf-wrapper {
+  padding: 18px 20px 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(242, 237, 230, 0.92) 100%);
+  border: 1px solid var(--cream-border);
+  box-shadow: inset 0 2px 16px rgba(54, 28, 48, 0.05), var(--shadow-soft);
+  overflow: visible;
+}
+
+.spine-shelf-wrapper--rows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.spine-bookcase-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.spine-shelf-books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px 14px 0;
+  perspective: 1400px;
+}
+
+.spine-shelf-books--row {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .spine-shelf-wrapper {
+    padding: 14px 10px 20px;
+  }
+  .spine-shelf-books {
+    gap: 8px;
+    padding: 14px 4px 0;
+  }
+  .spine-book-btn {
+    width: 48px;
+  }
+  .spine-book-slot:hover .spine-book-btn,
+  .spine-book-btn:focus-visible {
+    width: 140px;
+  }
+}
+
+.spine-book-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spine-book-btn {
+  position: relative;
+  width: 58px;
+  border-radius: 7px 7px 3px 3px;
+  transform-style: preserve-3d;
+  transition: width 0.42s var(--ease-editorial), transform 0.42s var(--ease-editorial), box-shadow 0.35s ease;
+  box-shadow:
+    inset 4px 0 8px rgba(255, 255, 255, 0.16),
+    inset -5px 0 10px rgba(0, 0, 0, 0.25),
+    0 14px 20px -10px rgba(34, 16, 29, 0.42);
+  overflow: hidden;
+  background: var(--spine-bg, #55324C);
+}
+
+.spine-book-slot:hover .spine-book-btn,
+.spine-book-btn:focus-visible {
+  width: 174px;
+  transform: translateY(-14px);
+  box-shadow: 0 24px 34px -14px rgba(34, 16, 29, 0.52);
+  z-index: 10;
+}
+
+.spine-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 4px;
+  color: var(--spine-text, #FAF6F8);
+  transition: opacity 0.25s ease;
+}
+
+.spine-book-slot:hover .spine-face,
+.spine-book-btn:focus-visible .spine-face {
+  opacity: 0;
+}
+
+.spine-gold-band {
+  width: 72%;
+  height: 2px;
+  background: var(--spine-accent, #D6E7C3);
+  opacity: 0.72;
+  border-radius: 99px;
+}
+
+.spine-gold-band--bottom {
+  opacity: 0.55;
+}
+
+.spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  max-height: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spine-author {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--spine-accent, #D6E7C3);
+  opacity: 0.9;
+}
+
+.spine-cover-peek {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.08s;
+}
+
+.spine-book-slot:hover .spine-cover-peek,
+.spine-book-btn:focus-visible .spine-cover-peek {
+  opacity: 1;
+}
+
+.spine-cover-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.spine-cover-peek-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-align: center;
+}
+
+.spine-peek-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 10px 10px;
+  background: linear-gradient(180deg, transparent, rgba(24, 14, 22, 0.88));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spine-peek-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.spine-peek-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--pistachio);
+  color: var(--plum-dark);
+}
+
+.spine-remove-dot {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  z-index: 12;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #962836;
+  border: 1px solid rgba(150, 40, 54, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(34, 16, 29, 0.25);
+}
+
+.spine-book-slot:hover .spine-remove-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.spine-remove-dot:hover {
+  background: #962836;
+  color: #FFFFFF;
+}
+
+.spine-shelf-plank {
+  height: 18px;
+  margin: 0 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #E9DCE4 0%, #CEB9C7 55%, #9B7F93 100%);
+  box-shadow: 0 16px 26px -10px rgba(54, 28, 48, 0.38);
+  position: relative;
+  z-index: 2;
+}
+
+/* ===================== COZY BOOKSHELF DECOR (Plants, Mug, Candle, Sleeping Cat) ===================== */
+.shelf-decor {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 4;
+  margin-bottom: -6px;
+}
+
+.shelf-decor--plant {
+  margin-left: 10px;
+  margin-bottom: -24px; /* Vine drapes adorably right over the shelf plank edge! */
+}
+
+.shelf-decor--duo {
+  margin-right: 10px;
+  margin-bottom: -6px;
+}
+
+.shelf-decor--mug {
+  margin-right: 10px;
+  margin-bottom: -6px;
+}
+
+.shelf-decor--cat {
+  margin-left: 12px;
+  margin-bottom: -8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.shelf-decor--cat:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+@media (max-width: 720px) {
+  .shelf-decor--duo,
+  .shelf-decor--mug {
+    display: none;
+  }
+  .shelf-decor--plant svg {
+    width: 56px;
+    height: 68px;
+  }
+  .shelf-decor--cat svg {
+    width: 78px;
+    height: 54px;
+  }
+}
+
+/* ===================== ASYMMETRIC EDITORIAL BENTO SHOWCASE ===================== */
+.bento-section {
+  background: linear-gradient(180deg, var(--cream-light) 0%, var(--cream) 100%);
+  padding: 64px 0 58px;
+  position: relative;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bento-card {
+  border-radius: 26px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--cream-border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s ease;
+}
+
+.bento-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+/* Card 1: Deep Plum Glowing Featured Book Podium */
+.bento-card--spotlight {
+  grid-row: span 2;
+  background: linear-gradient(145deg, #55324C 0%, #3E2237 68%, #2E1729 100%);
+  color: #FAF6F8;
+  border-color: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .bento-card--spotlight {
+    grid-row: auto;
+  }
+}
+
+.bento-spotlight-glow {
+  position: absolute;
+  top: -80px;
+  left: -60px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 231, 195, 0.24) 0%, rgba(214, 231, 195, 0) 70%);
+  pointer-events: none;
+}
+
+.bento-spotlight-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 620px) {
+  .bento-spotlight-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .bento-spotlight-foot {
+    justify-content: center;
+  }
+  .bento-chip {
+    align-self: center;
+  }
+}
+
+.bento-podium-book {
+  position: relative;
+  width: 200px;
+  cursor: pointer;
+}
+
+.bento-orbit-ring {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(214, 231, 195, 0.62);
+  pointer-events: none;
+  animation: orbitSpin 28s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bento-spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bento-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(214, 231, 195, 0.18);
+  color: var(--pistachio);
+  border: 1px solid rgba(214, 231, 195, 0.35);
+}
+
+.bento-spotlight-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+
+.bento-spotlight-author {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(250, 246, 248, 0.8);
+}
+
+.bento-spotlight-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(250, 246, 248, 0.86);
+  margin: 4px 0 6px;
+}
+
+.bento-spotlight-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.bento-open-cta {
+  background: var(--pistachio);
+  color: var(--plum-dark);
+  font-weight: 700;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.bento-open-cta:hover {
+  background: #E5F0D8;
+  transform: translateY(-2px);
+}
+
+/* Card 2: Interactive Rotating Quote Deck */
+.bento-card--quote {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F4ECEF 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bento-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bento-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--plum);
+}
+
+.bento-shuffle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--pistachio-soft);
+  color: var(--pistachio-deep);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bento-shuffle-btn:hover {
+  background: var(--pistachio);
+  transform: translateY(-1px);
+}
+
+.bento-quote-stage {
+  flex: 1;
+  perspective: 900px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bento-quote-mark {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 0.6;
+  color: var(--mauve);
+  margin-bottom: 6px;
+}
+
+.bento-quote-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.56;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.bento-quote-source {
+  font-size: 0.78rem;
+  color: var(--plum);
+  text-align: left;
+  transition: opacity 0.2s ease;
+}
+
+.bento-quote-source:hover {
+  text-decoration: underline;
+}
+
+/* Card 3: Reading Sanctuary Metrics */
+.bento-card--stats {
+  background: linear-gradient(155deg, #E5F0D8 0%, #D6E7C3 100%);
+  border-color: rgba(91, 121, 64, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bento-stats-nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.bento-metric {
+  background: rgba(255, 255, 255, 0.68);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bento-metric strong {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--plum-dark);
+}
+
+.bento-metric span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bento-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bento-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--plum-deep);
+}
+
+.bento-progress-track {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.68);
+  overflow: hidden;
+}
+
+.bento-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--plum), #7D4B70);
+  transform-origin: 0% 50%;
+}
+
+.bento-genre-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--plum-dark);
+  margin-top: auto;
+}
+
+/* Card 4: One-Click Magic Add Card spanning bottom row */
+.bento-card--add {
+  grid-column: 1 / -1;
+  background: linear-gradient(100deg, #FFFFFF 0%, #F7EEF3 55%, #E5F0D8 100%);
+  border: 1.5px dashed rgba(85, 50, 76, 0.34);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  padding: 20px 26px;
+  cursor: pointer;
+}
+
+.bento-card--add:hover {
+  border-color: var(--plum);
+}
+
+.bento-add-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--plum);
+  color: var(--pistachio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px -8px rgba(54, 28, 48, 0.45);
+}
+
+.bento-card--add h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.bento-card--add p {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* ===================== FOOTER ARCHITECTURAL WATERMARK ===================== */
+.footer-section {
+  overflow: hidden;
+}
+
+/* Footer 2-column balanced layout (no map) + Signature Colophon */
+.footer-grid--nomap {
+  grid-template-columns: 210px 1fr;
+  gap: 44px;
+}
+
+@media (max-width: 780px) {
+  .footer-grid--nomap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.footer-signature-block {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-sig-label {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 248, 0.78);
+  letter-spacing: 0.02em;
+}
+
+.footer-sig-name {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.38rem;
+  letter-spacing: 0.01em;
+  color: var(--pistachio);
+  line-height: 1.1;
+}
+
+.footer-sig-flourish {
+  width: 100%;
+  height: 11px;
+  margin-top: -1px;
+  opacity: 0.85;
+}
+
+.footer-giant-watermark {
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 15vw, 12.5rem);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.055);
+  pointer-events: none;
+  user-select: none;
+  margin-top: 12px;
+}

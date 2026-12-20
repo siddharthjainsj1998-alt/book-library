@@ -253,3 +253,191 @@ img {
   background: rgba(214, 231, 195, 0.35);
   transform: translateY(-1px);
 }
+
+/* Serene interactive pond ripple canvas overlay */
+.pond-ripple-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* ===================== READING ATMOSPHERE THEMES ===================== */
+:root[data-theme='dusk'] {
+  --cream: #EFE5D5;
+  --cream-light: #E7DAC6;
+  --cream-paper: #FAF3E6;
+  --cream-soft: #E5D6BE;
+  --cream-border: #CBBBA3;
+  --plum: #5C323B;
+  --plum-hover: #703E49;
+  --plum-deep: #46242C;
+  --plum-dark: #2D161C;
+  --sage: #5C323B;
+  --sage-mid: #5C323B;
+  --sage-deep: #5C323B;
+  --pistachio: #ECD3A1;
+  --pistachio-soft: #F6E6C6;
+  --pistachio-mid: #D8B474;
+  --pistachio-deep: #85612D;
+  --ink: #241A18;
+  --ink-secondary: #4E3C37;
+  --ink-muted: #705D56;
+}
+
+:root[data-theme='midnight'] {
+  --cream: #18121B;
+  --cream-light: #1F1723;
+  --cream-paper: #2A1F2E;
+  --cream-soft: #251B29;
+  --cream-border: #44334A;
+  --plum: #3B2236;
+  --plum-hover: #4C2D46;
+  --plum-deep: #2A1727;
+  --plum-dark: #150C14;
+  --mauve: #8B6E84;
+  --mauve-light: #352739;
+  --sage: #3B2236;
+  --sage-mid: #3B2236;
+  --sage-deep: #B9D49B;
+  --pistachio: #CBE0B5;
+  --pistachio-soft: rgba(203, 224, 181, 0.14);
+  --pistachio-mid: #88A96B;
+  --pistachio-deep: #CBE0B5;
+  --ink: #F5EFF4;
+  --ink-secondary: #D4C6D2;
+  --ink-muted: #A695A4;
+}
+
+:root[data-theme='midnight'] .diorama-studio-img {
+  filter: brightness(0.42) saturate(0.75) hue-rotate(-14deg);
+}
+
+:root[data-theme='midnight'] .diorama-window-wash {
+  background:
+    linear-gradient(180deg, rgba(24, 18, 27, 0.92) 0%, rgba(24, 18, 27, 0.35) 28%, rgba(24, 18, 27, 0.65) 100%),
+    radial-gradient(ellipse 56% 42% at 50% 56%, rgba(245, 198, 122, 0.22) 0%, rgba(24, 18, 27, 0) 75%);
+}
+
+:root[data-theme='midnight'] .toread-card,
+:root[data-theme='midnight'] .moment-card,
+:root[data-theme='midnight'] .shelf-view-toggle,
+:root[data-theme='midnight'] .carousel-arrow,
+:root[data-theme='midnight'] .hero-floating-hint,
+:root[data-theme='midnight'] .modal-card,
+:root[data-theme='midnight'] .passport-card,
+:root[data-theme='midnight'] .mood-card-btn {
+  background: #271C2B !important;
+  color: var(--ink);
+  border-color: var(--cream-border);
+}
+
+:root[data-theme='midnight'] .bento-card--quote {
+  background: linear-gradient(155deg, #2B1F30 0%, #231827 100%);
+}
+
+:root[data-theme='midnight'] .bento-card--stats {
+  background: linear-gradient(155deg, #283324 0%, #1E281C 100%);
+  border-color: rgba(203, 224, 181, 0.24);
+}
+
+:root[data-theme='midnight'] .bento-metric {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='midnight'] .bento-metric strong,
+:root[data-theme='midnight'] .bento-progress-labels,
+:root[data-theme='midnight'] .bento-genre-chip {
+  color: var(--pistachio);
+}
+
+:root[data-theme='midnight'] .bento-card--add {
+  background: linear-gradient(100deg, #2B1F30 0%, #2E2333 55%, #233020 100%);
+}
+
+:root[data-theme='midnight'] .spine-shelf-wrapper {
+  background: linear-gradient(180deg, #241928 0%, #1C131F 100%);
+  border-color: var(--cream-border);
+}
+
+:root[data-theme='midnight'] .hero-inner-shelf-reveal {
+  background: radial-gradient(circle at 50% 45%, #2A1F2E, #18121B 76%);
+}
+
+:root[data-theme='midnight'] .hero-portal-sticky,
+:root[data-theme='midnight'] .hero-portal-scroll {
+  background: #18121B;
+}
+
+:root[data-theme='midnight'] .navbar-wrap {
+  background: linear-gradient(180deg, rgba(24, 18, 27, 0.94) 68%, rgba(24, 18, 27, 0));
+}
+
+:root[data-theme='midnight'] .pill-btn--cream {
+  background: #2C2031;
+  color: #F5EFF4;
+  border-color: #4D3A54;
+}
+
+:root[data-theme='midnight'] .pill-btn--cream:hover {
+  background: #3A2A40;
+  border-color: var(--pistachio);
+}
+
+:root[data-theme='midnight'] .shelf-count-pill {
+  background: rgba(203, 224, 181, 0.16);
+  border-color: rgba(203, 224, 181, 0.38);
+  color: var(--pistachio);
+}
+
+:root[data-theme='midnight'] .shelf-eyebrow,
+:root[data-theme='midnight'] .spotlight-eyebrow,
+:root[data-theme='midnight'] .passport-section-label,
+:root[data-theme='midnight'] .bento-label {
+  color: var(--pistachio);
+}
+
+:root[data-theme='midnight'] .shelf-view-btn {
+  color: #D4C6D2;
+}
+
+:root[data-theme='midnight'] .shelf-view-btn.active {
+  background: #55324C;
+  color: var(--pistachio);
+}
+
+:root[data-theme='midnight'] .spine-sort-pill {
+  background: #2A1F2E;
+  color: #EAE0E8;
+  border-color: #4D3A54;
+}
+
+:root[data-theme='midnight'] .spine-sort-pill.active {
+  background: #55324C;
+  color: var(--pistachio);
+  border-color: rgba(203, 224, 181, 0.45);
+}
+
+:root[data-theme='midnight'] .passport-stamp.unlocked {
+  border-color: var(--pistachio);
+  color: var(--pistachio);
+  background: rgba(203, 224, 181, 0.1);
+}
+
+:root[data-theme='midnight'] .genre-pill {
+  background: #2F2334;
+  color: #EAE0E8;
+  border-color: #4A3852;
+}
+
+:root[data-theme='midnight'] .genre-pill.active {
+  background: #55324C;
+  color: var(--pistachio);
+  border-color: rgba(203, 224, 181, 0.45);
+}
+
+:root[data-theme='midnight'] .hero-title--diorama span {
+  color: #D6E7C3 !important;
+}

@@ -8,10 +8,16 @@ import {
   Trash2,
   ArrowRight,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Save,
-  Quote
+  Quote,
+  Download,
+  ImagePlus
 } from 'lucide-react';
 import BookCover from './BookCover';
+import { playPageTurnSound } from '../utils/ambientSound';
+import { downloadQuotePostcard } from '../utils/quoteCard';
 
 const FAN_PAGES = [
   { id: 'p1', delay: 0.14, duration: 0.92, z: 32, bg: 'linear-gradient(90deg,#ded3c2 0%,#f9f4eb 14%,#f2ebdf 92%,#e1d6c5 100%)' },
@@ -25,6 +31,8 @@ export default function OpenBookModal({
   book,
   initialTab = 'summary',
   onClose,
+  onPrevBook,
+  onNextBook,
   onToggleStatus,
   onUpdateBook,
   onDeleteBook
@@ -40,13 +48,17 @@ export default function OpenBookModal({
     setActiveTab(initialTab);
     setNotesDraft(book?.notes || '');
     setPagesSettled(false);
+    playPageTurnSound();
     const timer = setTimeout(() => setPagesSettled(true), 780);
     return () => clearTimeout(timer);
   }, [book?.id, initialTab]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft' && onPrevBook) onPrevBook();
+      if (e.key === 'ArrowRight' && onNextBook) onNextBook();
     };
     window.addEventListener('keydown', onKeyDown);
     const prevOverflow = document.body.style.overflow;
@@ -55,7 +67,29 @@ export default function OpenBookModal({
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
     };
-  }, [onClose]);
+  }, [onClose, onPrevBook, onNextBook]);
+
+  const handleUploadCover = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        // Compress gently to JPEG max 340px wide so localStorage stays super lightweight
+        const scale = Math.min(1, 340 / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        onUpdateBook(book.id, { coverImage: dataUrl });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
   if (!book) return null;
 
@@ -66,6 +100,7 @@ export default function OpenBookModal({
 
   const handleTurnPage = (targetTab) => {
     if (targetTab === activeTab || isFlipping) return;
+    playPageTurnSound();
     setFlipDirection(targetTab === 'notes' ? 'forward' : 'backward');
     setIsFlipping(true);
     setTimeout(() => {
@@ -116,6 +151,29 @@ export default function OpenBookModal({
           <X size={20} />
         </button>
 
+        {onPrevBook && (
+          <button
+            type="button"
+            className="openbook-nav-fab openbook-nav-fab--left"
+            onClick={onPrevBook}
+            title="Previous book (←)"
+            aria-label="Previous book"
+          >
+            <ChevronLeft size={20} />
+          </button>
+        )}
+        {onNextBook && (
+          <button
+            type="button"
+            className="openbook-nav-fab openbook-nav-fab--right"
+            onClick={onNextBook}
+            title="Next book (→)"
+            aria-label="Next book"
+          >
+            <ChevronRight size={20} />
+          </button>
+        )}
+
         <div className="openbook-volume">
           {/* Silk center bookmark ribbon */}
           <div className="openbook-ribbon" aria-hidden="true" />
@@ -136,10 +194,20 @@ export default function OpenBookModal({
               </div>
 
               <div className="openbook-cover-showcase">
-                <div className="openbook-cover-thumb">
+                <div className="openbook-cover-thumb" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div className="book-cover-stage">
                     <BookCover book={book} mini />
                   </div>
+                  <label className="cover-upload-pill" title="Upload a custom cover image (stored locally)">
+                    <ImagePlus size={11} />
+                    <span>Cover</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleUploadCover}
+                      style={{ display: 'none' }}
+                    />
+                  </label>
                 </div>
                 <div className="openbook-head-meta">
                   <span
@@ -241,6 +309,12 @@ export default function OpenBookModal({
                 </button>
               </div>
 
+              {/* Vintage Ex Libris Personal Bookplate Stamp */}
+              <div className="ex-libris-plate" aria-label="Ex Libris Siddharth Jain">
+                <span className="ex-libris-top">✦ Ex Libris ✦</span>
+                <span className="ex-libris-name">Siddharth Jain</span>
+              </div>
+
               <div className="page-number-foot">
                 <span>p. 1</span>
                 <span>{book.status === 'read' ? 'Completed Edition' : 'Reading Queue'}</span>
@@ -314,8 +388,22 @@ export default function OpenBookModal({
                         </h3>
                         <div className="quotes-list">
                           {book.quotes.map((q, i) => (
-                            <div key={i} className="quote-item">
-                              “{q}”
+                            <div key={i} className="quote-item" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                              <span>“{q}”</span>
+                              <button
+                                type="button"
+                                className="quote-export-btn"
+                                onClick={() =>
+                                  downloadQuotePostcard({
+                                    quote: q,
+                                    title: book.title,
+                                    author: book.author
+                                  })
+                                }
+                              >
+                                <Download size={12} />
+                                Save Quote Card
+                              </button>
                             </div>
                           ))}
                         </div>
@@ -360,6 +448,12 @@ export default function OpenBookModal({
                   </motion.div>
                 )}
               </AnimatePresence>
+              </div>
+
+              {/* Vintage Ex Libris Personal Bookplate Stamp */}
+              <div className="ex-libris-plate" aria-label="Ex Libris Siddharth Jain">
+                <span className="ex-libris-top">✦ Ex Libris ✦</span>
+                <span className="ex-libris-name">Siddharth Jain</span>
               </div>
 
               <div className="page-number-foot">

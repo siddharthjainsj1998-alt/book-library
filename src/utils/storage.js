@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'bookheart_library_v4';
+const STORAGE_KEY = 'bookheart_library_v7';
 
 export function loadLibrary(fallbackBooks) {
   try {

@@ -168,18 +168,18 @@ export default function HeroSection({
     readBooks.find((b) => b.id === id) || readBooks[fallbackIdx % Math.max(1, readBooks.length)];
 
   const centerHeroBook = byId('morisaki-bookshop', 0);
-  const leftFar = byId('witcher-last-wish', 1);
-  const leftBack = byId('dorian-gray', 2);
-  const leftMid = byId('fahrenheit-451', 3);
+  const leftFar = byId('twisted-love', 1);
+  const leftBack = byId('wings-of-fire', 2);
+  const leftMid = byId('verity', 3);
   const leftFront = byId('november-9', 4);
-  const leftLow = byId('piranesi', 5);
+  const leftLow = byId('silent-patient', 5);
 
-  const rightBack = byId('1984', 6);
-  const rightMid = byId('orient-express', 7);
+  const rightBack = byId('it-starts-with-us', 6);
+  const rightMid = byId('the-stationery-shop', 7);
   const rightFar = byId('it-ends-with-us', 8);
   const rightFront = byId('atomic-habits', 9);
-  const rightLow = byId('where-crawdads-sing', 10);
-  const rightCorner = byId('fairy-tale-king', 11);
+  const rightLow = byId('ugly-love', 10);
+  const rightCorner = byId('why-i-am-an-atheist', 11);
 
   // ============== 3-STAGE CINEMATIC SCROLL CHOREOGRAPHY (Desktop + Mobile!) ==============
   // Stage 1 (0.00 -> 0.28): Header & outer books glide apart as we approach the center book
